@@ -36,21 +36,12 @@
 
 
 ### Установка:
-
-
-
-pip install requests
-
-poetry add requests
+Приложение запустится на локальном ПК, если установлен и запущен Docker. После клонирования репозитория и запуска Docker:
 
 pip install -r requirements.txt
 
-
-
-Запуск
-
-
-
+docker compose up -d
+docker compose ps
 python main.py
 
 
