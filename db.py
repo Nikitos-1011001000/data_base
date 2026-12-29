@@ -121,6 +121,12 @@ class DBManager:
                 country_id = EXCLUDED.country_id;
         """
 
+        unique_planes = {}
+        for plane in planes_data:
+            unique_planes[plane[0]] = plane
+
+        planes_data = list(unique_planes.values())
+
         with self.conn.cursor() as cur:
             from psycopg2.extras import execute_values
             execute_values(cur, query, planes_data)

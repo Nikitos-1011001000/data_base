@@ -36,7 +36,7 @@ def get_airplanes_in_area(lat, lon, radius_km=500):
     radius_km — радиус в км (приближённо)
     Возвращает список самолётов в JSON-формате от OpenSky
     """
-    # Переводим км в градусы (грубо: 1 градус ~ 111 км)
+
     radius_deg = radius_km / 111.0
 
     min_lat = lat - radius_deg

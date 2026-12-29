@@ -22,7 +22,6 @@ def main():
     db.create_tables()
     print("✅ Таблицы проверены/созданы")
 
-    
     countries_list = ["Germany", "Poland", "Czech Republic", "Austria"]
 
     areas = {
