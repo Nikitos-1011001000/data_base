@@ -38,11 +38,11 @@
 ### Установка:
 Приложение запустится на локальном ПК, если установлен и запущен Docker. После клонирования репозитория и запуска Docker:
 
-pip install -r requirements.txt
+- pip install -r requirements.txt
 
-docker compose up -d
-docker compose ps
-python main.py
+- docker compose up -d
+- docker compose ps
+- python main.py
 
 
 
