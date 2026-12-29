@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 import psycopg2
 from psycopg2 import sql, extras
 
@@ -8,7 +9,8 @@ class DBManager:
             user=user,
             password=password,
             host=host,
-            port=port
+            port=port,
+            options="-c client_encoding=UTF8"
         )
         self.cur = self.conn.cursor()
 
@@ -120,6 +122,29 @@ class DBManager:
                 spi = EXCLUDED.spi,
                 country_id = EXCLUDED.country_id;
         """
+
+        def to_datetime(value):
+            if value is None:
+                return None
+            if isinstance(value, (int, float)):
+                return datetime.fromtimestamp(value, tz=timezone.utc).replace(tzinfo=None)
+            return value
+
+        planes_data = [
+            (
+                p[0], p[1], p[2],
+                to_datetime(p[3]),
+                to_datetime(p[4]),
+                *p[5:]
+            )
+            for p in planes_data
+        ]
+
+        unique_planes = {}
+        for plane in planes_data:
+            unique_planes[plane[0]] = plane
+
+        planes_data = list(unique_planes.values())
 
         with self.conn.cursor() as cur:
             from psycopg2.extras import execute_values
